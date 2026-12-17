@@ -1,0 +1,35 @@
+:root{--pink:#ff5c8a;--red:#e0204d;--lav:#b69cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0a0410;color:#fff;font-family:'Poppins',system-ui,sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent}
+#bg,#gl,#fx{position:fixed;inset:0;width:100%;height:100%}
+#bg .l{position:absolute;inset:0;opacity:0;transition:opacity 2.5s ease}
+.b0{background:radial-gradient(ellipse at 50% 40%,#2e0b34,#07020c 72%)}
+.b1{background:radial-gradient(ellipse at 50% 25%,#8a1b52,#34104a 55%,#120520)}
+.b2{background:linear-gradient(#2a0f4d,#7b2670 50%,#f0709b 100%)}
+#gl{z-index:1}#fx{z-index:7;pointer-events:none}
+.scene{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;padding:1.5rem;text-align:center;perspective:900px}
+#introTxt{font:italic 500 clamp(1.5rem,5vw,3rem)/1.35 'Playfair Display',serif;max-width:18em;text-shadow:0 0 30px #ff5c8a}
+#introTxt span{display:inline-block}
+.btn{font:500 1.05rem 'Poppins';color:#fff;border:1px solid rgba(255,255,255,.5);padding:1rem 2.2rem;border-radius:999px;cursor:pointer;background:linear-gradient(120deg,#ff3d78,#c2185b,#9b6cff);background-size:200% 100%;box-shadow:0 0 25px #ff3d78aa,inset 0 0 12px #fff4;animation:glow 2.4s ease-in-out infinite,slide 5s linear infinite;transition:transform .2s}
+.btn:hover{transform:scale(1.07)}.btn:active{transform:scale(.96)}
+@keyframes glow{50%{box-shadow:0 0 50px #ff3d78,0 0 90px #ff3d7866,inset 0 0 18px #fff6}}
+@keyframes slide{to{background-position:200% 0}}
+#title{font:800 clamp(2.6rem,10vw,7.5rem)/1.05 'Playfair Display',serif;transform-style:preserve-3d;filter:drop-shadow(0 0 22px #ff3d78) drop-shadow(0 8px 0 #7a0f3a55)}
+#title .w{display:block;transform-style:preserve-3d}
+#title span{display:inline-block;background:linear-gradient(#fff 20%,#ffc2d9 60%,#ff6b98);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#title .hr{background:none;-webkit-text-fill-color:initial;margin-left:.15em}
+.card{max-width:640px;padding:clamp(1.4rem,5vw,3rem);border-radius:32px;background:linear-gradient(135deg,#ffffff24,#ffffff0a);border:1px solid #ffffff44;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 70px #0006,inset 0 0 40px #ff8fb133}
+#typed{font:italic 500 clamp(1.15rem,3.8vw,1.7rem)/1.65 'Playfair Display',serif;text-align:left}
+#typed.on::after{content:'|';margin-left:2px;animation:bl .7s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+#finalTxt{font:600 clamp(1.7rem,6vw,3.6rem)/1.25 'Playfair Display',serif;max-width:15em;text-shadow:0 0 30px #ff5c8a;margin-bottom:6vh}
+#finalTxt span{display:inline-block}
+#garden{position:fixed;left:0;right:0;bottom:0;height:46vh;z-index:2;visibility:hidden;pointer-events:none}
+#garden::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:9vh;background:linear-gradient(transparent,#1a0a2a)}
+.gr{position:absolute;bottom:-8px}.gr svg{display:block;width:100%;height:auto;filter:drop-shadow(0 0 12px #ff5a8c99)}
+#snd{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid #fff5;background:#ffffff1f;backdrop-filter:blur(10px);color:#fff;font-size:1.2rem;cursor:pointer}
+#iris{position:fixed;inset:0;z-index:20;visibility:hidden;pointer-events:none;background:radial-gradient(circle at 50% 60%,#fff,#ffc2d9 40%,#ff5c8a)}
+.balloon{position:fixed;z-index:3;bottom:-160px;width:72px;height:90px;border-radius:50% 50% 47% 47%;pointer-events:none;background:radial-gradient(circle at 30% 28%,#fffa,#fff0 30%),var(--c);box-shadow:inset -8px -10px 18px #0003,0 0 30px var(--c);animation:rise var(--d) ease-in-out forwards}
+.balloon::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:80px;background:#fff8}
+@keyframes rise{50%{transform:translate(calc(var(--x)*-1),-62vh)}to{transform:translate(var(--x),-135vh)}}
+.fl{position:fixed;z-index:6;pointer-events:none;font-size:1.6rem}
+@media(prefers-reduced-motion:reduce){.btn{animation:none}}
